@@ -543,3 +543,13 @@ textarea:focus,
 .status-meta.error {
   color: #b91c1c;
 }
+
+.zapper-credit {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #555;
+}
