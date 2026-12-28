@@ -40,15 +40,6 @@ const DIALECTS = {
       ["sul", "dag", "noob", "chum", "snik", "grak", "boof", "wump", "shmee", "blarg"]
     ),
   },
-  brainrot: {
-    label: "Gen-Z Brainrot",
-    vocab: buildVocab(
-      ["rizz", "skib", "gyat", "yeet", "slay", "buss", "drip", "vibe", "stan", "goat", "sus", "flex", "zonk", "boop", "oomf", "fr"],
-      ["a", "o", "i", "u"],
-      ["x", "z", "p", "k"],
-      ["rizzlo", "skibbi", "yeetza", "slayko", "bussin", "dripzy", "vibra", "susko", "booply", "zonkax"]
-    ),
-  },
 };
 
 const REVERSE_MAPS = Object.fromEntries(
