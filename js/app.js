@@ -283,7 +283,7 @@ function init() {
   el.runBtn.addEventListener("click", handleRun);
   el.wipeBtn.addEventListener("click", () => {
     wipeAll(false);
-    if (el.bagiraSpeech) el.bagiraSpeech.textContent = "poof! 🐾";
+    if (el.bagiraSpeech) el.bagiraSpeech.textContent = "poof!";
   });
   el.panicBtn.addEventListener("click", () => {
     calc.reset();
@@ -291,7 +291,7 @@ function init() {
   });
 
   if (el.bagiraBtn && el.bagiraSpeech) {
-    const lines = ["mrrp! 🐾", "purr~ ✨", "bagira guards secrets 🖤", "zep zap! 🛸", "meow? 🐾"];
+    const lines = ["mrrp!", "purr~ ✨", "bagira guards secrets 🖤", "zep zap! 🛸", "meow?"];
     let idx = 0;
     el.bagiraBtn.addEventListener("click", () => {
       el.bagiraSpeech.textContent = lines[idx % lines.length];

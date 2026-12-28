@@ -178,11 +178,19 @@ body {
   grid-column: span 2;
 }
 
+.calc-footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
 .calc-hint {
-  margin: 14px 0 0;
+  margin: 0;
   font-size: 0.78rem;
   color: #555;
-  text-align: center;
+  text-align: left;
 }
 
 /* ---------- Color Helpers ---------- */
