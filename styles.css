@@ -695,10 +695,46 @@ button,
 @media (min-width: 768px) {
   body {
     align-items: center;
-    padding: 28px 16px;
+    padding: 28px 20px;
   }
 
-  .shell {
-    max-width: 560px;
+  .calc-shell {
+    max-width: 460px;
+  }
+
+  .zapper-shell {
+    max-width: 980px;
+  }
+
+  .zapper-card {
+    padding: 24px 26px;
+  }
+
+  .zapper-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .zapper-col-right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .output-bubble {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .output-area {
+    flex: 1;
+    min-height: 120px;
+  }
+
+  .decoy-drawer {
+    margin-bottom: 0;
   }
 }
