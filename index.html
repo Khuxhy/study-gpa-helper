@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zapper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Comic pop-up action burst (ZAP! / POOF! / COPIED!) -->
+  <div id="comicToast" class="comic-toast hidden" aria-live="polite">ZAP!</div>
+
+  <!-- =========================================================
+       VIEW 1: STUDYCALC DISGUISE (Front-door camouflage)
+       ========================================================= -->
+  <main id="studyView" class="shell calc-shell">
+    <section class="comic-card calc-card">
+      <header class="calc-header">
+        <button
+          id="disguiseLogoBtn"
+          type="button"
+          class="sticker-title"
+          title="StudyCalc Scientific v1.0"
+        >
+          StudyCalc
+        </button>
+        <div class="calc-header-pills">
+          <button id="degRadBtn" type="button" class="mini-badge badge-lime deg-btn">
+            DEG
+          </button>
+          <span class="mini-badge badge-cyan">SCI-CALC</span>
+        </div>
+      </header>
+
+      <div class="calc-screen">
+        <div id="calcHistory" class="calc-expr">&nbsp;</div>
+        <div id="calcDisplay" class="calc-value">0</div>
+      </div>
+
+      <div class="calc-sci-grid" id="calcSciGrid">
+        <button type="button" class="calc-btn sci-btn" data-fn="sin(">sin</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="cos(">cos</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="tan(">tan</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="log(">log</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="ln(">ln</button>
+
+        <button type="button" class="calc-btn sci-btn" data-fn="sqrt(">√</button>
+        <button type="button" class="calc-btn sci-btn" data-val="^2">x²</button>
+        <button type="button" class="calc-btn sci-btn" data-val="^">xʸ</button>
+        <button type="button" class="calc-btn sci-btn" data-val="(">(</button>
+        <button type="button" class="calc-btn sci-btn" data-val=")">)</button>
+
+        <button type="button" class="calc-btn sci-btn" data-val="π">π</button>
+        <button type="button" class="calc-btn sci-btn" data-val="e">e</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="abs(">|x|</button>
+        <button type="button" class="calc-btn sci-btn" data-val="1/(">1/x</button>
+        <button type="button" class="calc-btn sci-btn" data-val="%">%</button>
+      </div>
+
+      <div class="calc-grid" id="calcGrid">
+        <button type="button" class="calc-btn btn-pink" data-act="clear">AC</button>
+        <button type="button" class="calc-btn btn-yellow" data-act="back">⌫</button>
+        <button type="button" class="calc-btn btn-yellow" data-val="Ans">Ans</button>
+        <button type="button" class="calc-btn btn-cyan" data-val="/">÷</button>
+
+        <button type="button" class="calc-btn" data-val="7">7</button>
+        <button type="button" class="calc-btn" data-val="8">8</button>
+        <button type="button" class="calc-btn" data-val="9">9</button>
+        <button type="button" class="calc-btn btn-cyan" data-val="*">×</button>
+
+        <button type="button" class="calc-btn" data-val="4">4</button>
+        <button type="button" class="calc-btn" data-val="5">5</button>
+        <button type="button" class="calc-btn" data-val="6">6</button>
+        <button type="button" class="calc-btn btn-cyan" data-val="-">−</button>
+
+        <button type="button" class="calc-btn" data-val="1">1</button>
+        <button type="button" class="calc-btn" data-val="2">2</button>
+        <button type="button" class="calc-btn" data-val="3">3</button>
+        <button type="button" class="calc-btn btn-cyan" data-val="+">+</button>
+
+        <button type="button" class="calc-btn span-2" data-val="0">0</button>
+        <button type="button" class="calc-btn" data-val=".">.</button>
+        <button type="button" class="calc-btn btn-lime" data-act="equals">=</button>
+      </div>
+
+      <div class="calc-footer">
+        <button id="calcBagiraBtn" type="button" class="bagira-spot" aria-label="Bagira">
+          <svg
+            class="bagira-pixel"
+            viewBox="0 0 16 14"
+            width="36"
+            height="32"
+            shape-rendering="crispEdges"
+            aria-label="Pixel art black cat Bagira"
+          >
+            <rect x="2" y="1" width="2" height="2" fill="#111111" />
+            <rect x="10" y="1" width="2" height="2" fill="#111111" />
+            <rect x="3" y="2" width="1" height="1" fill="#FF3B9A" />
+            <rect x="10" y="2" width="1" height="1" fill="#FF3B9A" />
+            <rect x="2" y="3" width="10" height="5" fill="#111111" />
+            <rect x="4" y="4" width="2" height="2" fill="#FF8C00" />
+            <rect x="8" y="4" width="2" height="2" fill="#FF8C00" />
+            <rect x="5" y="5" width="1" height="1" fill="#111111" />
+            <rect x="9" y="5" width="1" height="1" fill="#111111" />
+            <rect x="6" y="6" width="2" height="1" fill="#FF3B9A" />
+            <rect x="3" y="8" width="8" height="4" fill="#111111" />
+            <rect x="3" y="12" width="2" height="1" fill="#111111" />
+            <rect x="9" y="12" width="2" height="1" fill="#111111" />
+            <rect x="11" y="10" width="2" height="1" fill="#111111" />
+            <rect x="13" y="8" width="1" height="2" fill="#111111" />
+            <rect x="14" y="7" width="1" height="1" fill="#111111" />
+          </svg>
+        </button>
+        <div class="calc-meta">
+          <p class="calc-credit">calc by khuxhy</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: ZAPPER! SECRET COMIC TRANSLATOR (RAM-only)
+       ========================================================= -->
+  <main id="zapperView" class="shell zapper-shell hidden">
+    <section class="comic-card zapper-card">
+      <!-- Top Comic Header -->
+      <header class="zapper-header">
+        <div class="brand-cluster">
+          <div class="comic-burst">ZAPPER</div>
+          <div class="sticker-row">
+            <span class="mini-badge badge-yellow">0 LOGS</span>
+          </div>
+        </div>
+        <button
+          id="panicBtn"
+          type="button"
+          class="comic-btn btn-pink panic-btn"
+          title="Wipe everything and return to StudyCalc (Esc)"
+        >
+          PANIC &rarr; STUDY
+        </button>
+      </header>
+
+      <!-- Two-column spread on desktop, single-column on mobile -->
+      <div class="zapper-layout">
+        <div class="zapper-col-left">
+          <!-- Action Tabs: Lock vs Crack -->
+          <div class="tab-bar" role="tablist">
+            <button
+              id="tabEncode"
+              type="button"
+              class="tab-btn active"
+              data-direction="encode"
+            >
+              LOCK IT (Send)
+            </button>
+            <button
+              id="tabDecode"
+              type="button"
+              class="tab-btn"
+              data-direction="decode"
+            >
+              CRACK IT (Read)
+            </button>
+          </div>
+
+          <!-- Shared Secret Key -->
+          <div class="key-box">
+            <label for="secretKey" class="field-label">
+              <span>SHARED SECRET KEY</span>
+              <span class="tiny-note">never saved</span>
+            </label>
+            <div class="key-input-row">
+              <input
+                id="secretKey"
+                type="password"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="e.g. pizza-tuesday-99"
+              />
+              <button
+                id="toggleKeyVis"
+                type="button"
+                class="icon-btn comic-mono-btn"
+                aria-label="Show or hide key"
+              >
+                SHOW
+              </button>
+            </div>
+          </div>
+
+          <!-- ENCODE CONTROLS (hidden in Decode mode) -->
+          <div id="encodeControls">
+            <div class="field-label">
+              <span>PICK YOUR DISGUISE</span>
+            </div>
+            <div class="mode-grid" id="modeGrid">
+              <button type="button" class="mode-pill active" data-mode="conlang">
+                <span class="mode-name">Zep-Zap</span>
+                <span class="mode-sub">Fake language</span>
+              </button>
+              <button type="button" class="mode-pill" data-mode="emoji">
+                <span class="mode-name">Emoji Salad</span>
+                <span class="mode-sub">Gen-Z spam</span>
+              </button>
+              <button type="button" class="mode-pill" data-mode="cover">
+                <span class="mode-name">Boring Text</span>
+                <span class="mode-sub">Hides in plain sight</span>
+              </button>
+              <button type="button" class="mode-pill" data-mode="ghost">
+                <span class="mode-name">Ghost Text</span>
+                <span class="mode-sub">Invisible Unicode</span>
+              </button>
+            </div>
+
+            <!-- Mode-specific sub-options -->
+            <div id="subOptionConlang" class="sub-option">
+              <label for="dialectSelect" class="sub-label">Dialect flavor:</label>
+              <select id="dialectSelect" class="comic-select"></select>
+            </div>
+
+            <div id="subOptionCover" class="sub-option hidden">
+              <label for="coverThemeSelect" class="sub-label">Boring theme:</label>
+              <select id="coverThemeSelect" class="comic-select"></select>
+            </div>
+
+            <div id="subOptionGhost" class="sub-option hidden">
+              <label for="ghostCoverInput" class="sub-label">
+                Visible cover text (what parents see):
+              </label>
+              <input
+                id="ghostCoverInput"
+                type="text"
+                autocomplete="off"
+                placeholder="omw home now, ttyl!"
+              />
+              <p class="ghost-tip">
+                NOTE: Test once on your chat app (some SMS apps strip invisible characters).
+              </p>
+            </div>
+
+            <!-- Optional Dual-Key Decoy -->
+            <details class="decoy-drawer" id="decoyDrawer">
+              <summary>Optional: Add Dual-Key Decoy Backup</summary>
+              <div class="decoy-body">
+                <p class="tiny-note">
+                  If someone forces you to decode, typing the <b>Decoy Key</b> reveals this harmless fake message instead:
+                </p>
+                <input
+                  id="decoyKey"
+                  type="password"
+                  autocomplete="off"
+                  placeholder="Decoy key (different from real key)"
+                />
+                <input
+                  id="decoyMessage"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Harmless fake msg (e.g. You still owe me $5 for fries)"
+                />
+              </div>
+            </details>
+          </div>
+
+          <!-- DECODE AUTO-DETECT BANNER -->
+          <div id="decodeBanner" class="decode-banner hidden">
+            <span><b>AUTO-DETECT ACTIVE:</b> Paste Zep-Zap, Emojis, Boring Text, or Ghost Text—we'll figure it out!</span>
+          </div>
+        </div>
+
+        <div class="zapper-col-right">
+          <!-- INPUT SPEECH BUBBLE -->
+          <div class="bubble-box">
+            <div class="bubble-top">
+              <span id="inputLabel" class="bubble-title">SAY IT (Secret Message)</span>
+              <button id="pasteBtn" type="button" class="mini-action">PASTE</button>
+            </div>
+            <textarea
+              id="mainInput"
+              rows="4"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Type your secret here..."
+            ></textarea>
+          </div>
+
+          <!-- PRIMARY ACTION ROW -->
+          <div class="action-row">
+            <button id="runBtn" type="button" class="comic-btn btn-lime big-action">
+              ZAP IT!
+            </button>
+            <button id="wipeBtn" type="button" class="comic-btn btn-yellow">
+              POOF!
+            </button>
+          </div>
+
+          <!-- OUTPUT SPEECH BUBBLE -->
+          <div class="bubble-box output-bubble">
+            <div class="bubble-top">
+              <span id="outputLabel" class="bubble-title">READY TO PASTE</span>
+              <div class="output-actions">
+                <span id="wipeTimerBadge" class="timer-pill hidden">30s</span>
+                <button id="copyBtn" type="button" class="mini-action">COPY</button>
+              </div>
+            </div>
+            <div id="outputBox" class="output-area placeholder">
+              Your translated message will pop up here...
+            </div>
+            <div id="statusMeta" class="status-meta hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="zapper-footer">
+        <button id="bagiraBtn" type="button" class="bagira-spot" title="Bagira says hi!">
+          <svg
+            class="bagira-pixel"
+            viewBox="0 0 16 14"
+            width="44"
+            height="38"
+            shape-rendering="crispEdges"
+            aria-label="Pixel art black cat Bagira"
+          >
+            <!-- Ears -->
+            <rect x="2" y="1" width="2" height="2" fill="#111111" />
+            <rect x="10" y="1" width="2" height="2" fill="#111111" />
+            <rect x="3" y="2" width="1" height="1" fill="#FF3B9A" />
+            <rect x="10" y="2" width="1" height="1" fill="#FF3B9A" />
+            <!-- Head -->
+            <rect x="2" y="3" width="10" height="5" fill="#111111" />
+            <!-- Eyes -->
+            <rect x="4" y="4" width="2" height="2" fill="#FF8C00" />
+            <rect x="8" y="4" width="2" height="2" fill="#FF8C00" />
+            <rect x="5" y="5" width="1" height="1" fill="#111111" />
+            <rect x="9" y="5" width="1" height="1" fill="#111111" />
+            <!-- Nose -->
+            <rect x="6" y="6" width="2" height="1" fill="#FF3B9A" />
+            <!-- Body -->
+            <rect x="3" y="8" width="8" height="4" fill="#111111" />
+            <!-- Paws -->
+            <rect x="3" y="12" width="2" height="1" fill="#111111" />
+            <rect x="9" y="12" width="2" height="1" fill="#111111" />
+            <!-- Pixel Tail -->
+            <rect x="11" y="10" width="2" height="1" fill="#111111" />
+            <rect x="13" y="8" width="1" height="2" fill="#111111" />
+            <rect x="14" y="7" width="1" height="1" fill="#111111" />
+          </svg>
+          <span id="bagiraSpeech" class="bagira-bubble">meow?</span>
+        </button>
+        <p class="zapper-credit">zapper by khuxhy</p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
