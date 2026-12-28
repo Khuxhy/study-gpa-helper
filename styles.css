@@ -222,13 +222,18 @@ body {
 .comic-burst {
   font-family: "Bangers", system-ui, sans-serif;
   font-size: 2rem;
-  letter-spacing: 1.5px;
-  background: var(--yellow);
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--yellow) 0%, #ffd000 100%);
   border: var(--border);
-  box-shadow: 3px 3px 0 var(--ink);
-  padding: 2px 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 2px 16px;
   border-radius: 12px;
   transform: rotate(-2deg);
+  transition: transform 0.15s ease;
+}
+
+.comic-burst:hover {
+  transform: rotate(0deg) scale(1.03);
 }
 
 .sticker-row {
@@ -254,10 +259,18 @@ body {
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.comic-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5.5px 5.5px 0 var(--ink);
 }
 
 .comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--ink);
 }
@@ -370,19 +383,24 @@ textarea:focus,
   border: var(--border);
   border-radius: 12px;
   background: var(--white);
-  padding: 9px 10px;
+  padding: 10px 11px;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  transition: transform 0.08s ease;
+  gap: 2px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+}
+
+.mode-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .mode-pill.active {
   background: var(--lime);
-  box-shadow: 3px 3px 0 var(--ink);
-  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
 }
 
 .comic-mono-btn {
@@ -574,11 +592,18 @@ textarea:focus,
 
 .bagira-pixel {
   image-rendering: pixelated;
-  transition: transform 0.12s ease;
+  transition: transform 0.14s ease;
+  animation: bagiraBob 3.2s ease-in-out infinite;
+}
+
+@keyframes bagiraBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 
 .bagira-spot:hover .bagira-pixel {
-  transform: translateY(-2px);
+  transform: translateY(-4px) rotate(-4deg);
+  animation: none;
 }
 
 .bagira-bubble {
@@ -703,18 +728,27 @@ button,
   }
 
   .zapper-shell {
-    max-width: 980px;
+    max-width: 1020px;
   }
 
   .zapper-card {
-    padding: 24px 26px;
+    padding: 24px 28px;
+    background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%);
   }
 
   .zapper-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .zapper-col-left {
+    background: #fafafa;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 4px 4px 0 var(--ink);
   }
 
   .zapper-col-right {
