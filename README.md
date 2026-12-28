@@ -1,4 +1,4 @@
-# Zapper Comic
+# Zapper
 
 A **100% client-side, zero-memory** Gen-Z comic-book secret message translator hidden behind a working **StudyCalc** disguise.
 
