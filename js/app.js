@@ -61,6 +61,8 @@ const el = {
   copyBtn: document.getElementById("copyBtn"),
   wipeTimerBadge: document.getElementById("wipeTimerBadge"),
   statusMeta: document.getElementById("statusMeta"),
+  bagiraBtn: document.getElementById("bagiraBtn"),
+  bagiraSpeech: document.getElementById("bagiraSpeech"),
 };
 
 function showToast(text) {
@@ -279,11 +281,23 @@ function init() {
   });
 
   el.runBtn.addEventListener("click", handleRun);
-  el.wipeBtn.addEventListener("click", () => wipeAll(false));
+  el.wipeBtn.addEventListener("click", () => {
+    wipeAll(false);
+    if (el.bagiraSpeech) el.bagiraSpeech.textContent = "poof! 🐾";
+  });
   el.panicBtn.addEventListener("click", () => {
     calc.reset();
     triggerPanic();
   });
+
+  if (el.bagiraBtn && el.bagiraSpeech) {
+    const lines = ["mrrp! 🐾", "purr~ ✨", "bagira guards secrets 🖤", "zep zap! 🛸", "meow? 🐾"];
+    let idx = 0;
+    el.bagiraBtn.addEventListener("click", () => {
+      el.bagiraSpeech.textContent = lines[idx % lines.length];
+      idx += 1;
+    });
+  }
 
   el.copyBtn.addEventListener("click", async () => {
     if (el.outputBox.classList.contains("placeholder")) return;
