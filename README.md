@@ -15,19 +15,4 @@ A **100% client-side, zero-memory** Gen-Z comic secret message translator hidden
   4. **Ghost Text:** Invisible zero-width Unicode hidden inside normal text.
 - **Dual-Key Decoy Mode:** Optionally attach a fake harmless message unlocked by a second decoy key.
 
-## Local Preview
-Because the browser `Web Crypto API` requires `localhost` or `https://`, run any local static server:
-```bash
-python3 -m http.server 8765
-```
-Then open `http://localhost:8765`.
 
-## Free Hosting on Firebase (`zapper.web.app` / `zappercomic.web.app` — \$0/month)
-1. Create a free project in the [Firebase Console](https://console.firebase.google.com/) (Spark plan, \$0) with Project ID `zapper` (or `zappercomic` if `zapper` is taken).
-2. Deploy straight from this folder using `npx` (no global install needed):
-   ```bash
-   npx firebase-tools login
-   npx firebase-tools use --add
-   npx firebase-tools deploy --only hosting
-   ```
-3. Your live HTTPS site will be at `https://zapper.web.app` (or `https://zappercomic.web.app`).
