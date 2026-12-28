@@ -97,15 +97,15 @@ function setDirection(dir) {
   el.decodeBanner.classList.toggle("hidden", dir === "encode");
 
   if (dir === "encode") {
-    el.inputLabel.textContent = "💬 SAY IT (Secret Message)";
+    el.inputLabel.textContent = "SAY IT (Secret Message)";
     el.mainInput.placeholder = "Type your secret here...";
-    el.runBtn.textContent = "💥 ZAP IT!";
-    el.outputLabel.textContent = "🎁 READY TO PASTE";
+    el.runBtn.textContent = "ZAP IT!";
+    el.outputLabel.textContent = "READY TO PASTE";
   } else {
-    el.inputLabel.textContent = "📥 PASTE WHAT THEY SENT";
+    el.inputLabel.textContent = "PASTE WHAT THEY SENT";
     el.mainInput.placeholder = "Paste Zep-Zap, Emojis, Boring Text, or Ghost Text...";
-    el.runBtn.textContent = "🔓 CRACK IT!";
-    el.outputLabel.textContent = "🕵️ DECODED SECRET";
+    el.runBtn.textContent = "CRACK IT!";
+    el.outputLabel.textContent = "DECODED SECRET";
   }
   el.mainInput.value = "";
   clearOutputOnly();
@@ -220,8 +220,8 @@ async function handleRun() {
       el.outputBox.classList.remove("placeholder");
       el.statusMeta.textContent =
         state.mode === "ghost"
-          ? `✅ Hidden inside "${(el.ghostCoverInput.value || "").trim() || "omw home now, ttyl!"}"`
-          : `✅ Locked in ${state.mode.toUpperCase()} (${envelope.length} bytes)`;
+          ? `HIDDEN inside "${(el.ghostCoverInput.value || "").trim() || "omw home now, ttyl!"}"`
+          : `LOCKED in ${state.mode.toUpperCase()} (${envelope.length} bytes)`;
       el.statusMeta.classList.remove("hidden");
       showToast("ZAP!");
       startAutoWipe();
@@ -233,14 +233,14 @@ async function handleRun() {
       el.outputBox.textContent = text;
       el.outputBox.classList.remove("placeholder");
       el.statusMeta.textContent = isDecoy
-        ? `🛡️ Decoy unlocked (${detected})`
-        : `🔓 Cracked from ${detected}`;
+        ? `DECOY unlocked (${detected})`
+        : `CRACKED from ${detected}`;
       el.statusMeta.classList.remove("hidden");
       showToast("DECODED!");
       startAutoWipe();
     }
   } catch (err) {
-    el.statusMeta.textContent = `❌ ${err.message}`;
+    el.statusMeta.textContent = `ERROR: ${err.message}`;
     el.statusMeta.classList.remove("hidden");
     el.statusMeta.classList.add("error");
   }
@@ -277,7 +277,9 @@ function init() {
   });
 
   el.toggleKeyVis.addEventListener("click", () => {
-    el.secretKey.type = el.secretKey.type === "password" ? "text" : "password";
+    const isHidden = el.secretKey.type === "password";
+    el.secretKey.type = isHidden ? "text" : "password";
+    el.toggleKeyVis.textContent = isHidden ? "HIDE" : "SHOW";
   });
 
   el.runBtn.addEventListener("click", handleRun);
@@ -291,7 +293,7 @@ function init() {
   });
 
   if (el.bagiraBtn && el.bagiraSpeech) {
-    const lines = ["mrrp!", "purr~ ✨", "bagira guards secrets 🖤", "zep zap! 🛸", "meow?"];
+    const lines = ["mrrp!", "purr~", "bagira guards secrets", "zep zap!", "meow?"];
     let idx = 0;
     el.bagiraBtn.addEventListener("click", () => {
       el.bagiraSpeech.textContent = lines[idx % lines.length];

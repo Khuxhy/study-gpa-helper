@@ -142,7 +142,7 @@
           class="comic-btn btn-pink panic-btn"
           title="Wipe everything and return to StudyCalc (Esc)"
         >
-          🚨 PANIC → STUDY
+          PANIC &rarr; STUDY
         </button>
       </header>
 
@@ -154,7 +154,7 @@
           class="tab-btn active"
           data-direction="encode"
         >
-          🔒 LOCK IT (Send)
+          LOCK IT (Send)
         </button>
         <button
           id="tabDecode"
@@ -162,14 +162,14 @@
           class="tab-btn"
           data-direction="decode"
         >
-          🔓 CRACK IT (Read)
+          CRACK IT (Read)
         </button>
       </div>
 
       <!-- Shared Secret Key -->
       <div class="key-box">
         <label for="secretKey" class="field-label">
-          <span>🔑 SHARED SECRET KEY</span>
+          <span>SHARED SECRET KEY</span>
           <span class="tiny-note">never saved</span>
         </label>
         <div class="key-input-row">
@@ -184,10 +184,10 @@
           <button
             id="toggleKeyVis"
             type="button"
-            class="icon-btn"
+            class="icon-btn comic-mono-btn"
             aria-label="Show or hide key"
           >
-            👁️
+            SHOW
           </button>
         </div>
       </div>
@@ -195,26 +195,26 @@
       <!-- ENCODE CONTROLS (hidden in Decode mode) -->
       <div id="encodeControls">
         <div class="field-label">
-          <span>🎭 PICK YOUR DISGUISE</span>
+          <span>PICK YOUR DISGUISE</span>
         </div>
         <div class="mode-grid" id="modeGrid">
           <button type="button" class="mode-pill active" data-mode="conlang">
-            <span class="mode-emoji">🛸</span>
+            <span class="mode-tag">MODE 01</span>
             <span class="mode-name">Zep-Zap</span>
             <span class="mode-sub">Fake language</span>
           </button>
           <button type="button" class="mode-pill" data-mode="emoji">
-            <span class="mode-emoji">🍕</span>
+            <span class="mode-tag">MODE 02</span>
             <span class="mode-name">Emoji Salad</span>
             <span class="mode-sub">Gen-Z spam</span>
           </button>
           <button type="button" class="mode-pill" data-mode="cover">
-            <span class="mode-emoji">📚</span>
+            <span class="mode-tag">MODE 03</span>
             <span class="mode-name">Boring Text</span>
             <span class="mode-sub">Hides in plain sight</span>
           </button>
           <button type="button" class="mode-pill" data-mode="ghost">
-            <span class="mode-emoji">👻</span>
+            <span class="mode-tag">MODE 04</span>
             <span class="mode-name">Ghost Text</span>
             <span class="mode-sub">Invisible Unicode</span>
           </button>
@@ -242,13 +242,13 @@
             placeholder="omw home now, ttyl!"
           />
           <p class="ghost-tip">
-            ⚠️ Tip: Test once on your chat app (some SMS apps strip invisible characters).
+            NOTE: Test once on your chat app (some SMS apps strip invisible characters).
           </p>
         </div>
 
         <!-- Optional Dual-Key Decoy -->
         <details class="decoy-drawer" id="decoyDrawer">
-          <summary>🛡️ Optional: Add Dual-Key Decoy Backup</summary>
+          <summary>Optional: Add Dual-Key Decoy Backup</summary>
           <div class="decoy-body">
             <p class="tiny-note">
               If someone forces you to decode, typing the <b>Decoy Key</b> reveals this harmless fake message instead:
@@ -271,14 +271,14 @@
 
       <!-- DECODE AUTO-DETECT BANNER -->
       <div id="decodeBanner" class="decode-banner hidden">
-        <span>✨ <b>Auto-Detect Active:</b> Paste Zep-Zap, Emojis, Boring Text, or Ghost Text—we'll figure it out!</span>
+        <span><b>AUTO-DETECT ACTIVE:</b> Paste Zep-Zap, Emojis, Boring Text, or Ghost Text—we'll figure it out!</span>
       </div>
 
       <!-- INPUT SPEECH BUBBLE -->
       <div class="bubble-box">
         <div class="bubble-top">
-          <span id="inputLabel" class="bubble-title">💬 SAY IT (Secret Message)</span>
-          <button id="pasteBtn" type="button" class="mini-action">📋 Paste</button>
+          <span id="inputLabel" class="bubble-title">SAY IT (Secret Message)</span>
+          <button id="pasteBtn" type="button" class="mini-action">PASTE</button>
         </div>
         <textarea
           id="mainInput"
@@ -292,20 +292,20 @@
       <!-- PRIMARY ACTION ROW -->
       <div class="action-row">
         <button id="runBtn" type="button" class="comic-btn btn-lime big-action">
-          💥 ZAP IT!
+          ZAP IT!
         </button>
         <button id="wipeBtn" type="button" class="comic-btn btn-yellow">
-          🧹 POOF!
+          POOF!
         </button>
       </div>
 
       <!-- OUTPUT SPEECH BUBBLE -->
       <div class="bubble-box output-bubble">
         <div class="bubble-top">
-          <span id="outputLabel" class="bubble-title">🎁 READY TO PASTE</span>
+          <span id="outputLabel" class="bubble-title">READY TO PASTE</span>
           <div class="output-actions">
             <span id="wipeTimerBadge" class="timer-pill hidden">30s</span>
-            <button id="copyBtn" type="button" class="mini-action">📄 Copy</button>
+            <button id="copyBtn" type="button" class="mini-action">COPY</button>
           </div>
         </div>
         <div id="outputBox" class="output-area placeholder">

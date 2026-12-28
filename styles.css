@@ -385,8 +385,23 @@ textarea:focus,
   transform: translate(-1px, -1px);
 }
 
-.mode-emoji {
-  font-size: 1.2rem;
+.mode-tag {
+  display: inline-block;
+  width: fit-content;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-bottom: 3px;
+}
+
+.comic-mono-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .mode-name {
