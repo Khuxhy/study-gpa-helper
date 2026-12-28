@@ -85,6 +85,7 @@ export function initCalculator(onUnlock) {
   const sciGrid = document.getElementById("calcSciGrid");
   const degRadBtn = document.getElementById("degRadBtn");
   const logoBtn = document.getElementById("disguiseLogoBtn");
+  const calcBagiraBtn = document.getElementById("calcBagiraBtn");
 
   let expr = "";
   let ansVal = 0;
@@ -158,11 +159,11 @@ export function initCalculator(onUnlock) {
     });
   }
 
-  // Secret triple-tap on the "StudyCalc" sticker
+  // Secret double-tap on the "StudyCalc" sticker
   logoBtn.addEventListener("click", () => {
     titleTaps += 1;
     clearTimeout(tapTimer);
-    if (titleTaps >= 3) {
+    if (titleTaps >= 2) {
       titleTaps = 0;
       reset();
       onUnlock();
@@ -170,8 +171,16 @@ export function initCalculator(onUnlock) {
     }
     tapTimer = setTimeout(() => {
       titleTaps = 0;
-    }, 800);
+    }, 600);
   });
+
+  // Instant 1-tap secret door on Bagira
+  if (calcBagiraBtn) {
+    calcBagiraBtn.addEventListener("click", () => {
+      reset();
+      onUnlock();
+    });
+  }
 
   return { reset };
 }
