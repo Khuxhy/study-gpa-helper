@@ -91,6 +91,31 @@ body {
   margin-bottom: 14px;
 }
 
+.calc-header-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.deg-btn {
+  cursor: pointer;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.calc-sci-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.sci-btn {
+  background: #f3f4f6;
+  padding: 9px 0;
+  font-size: 0.88rem;
+  border-radius: 10px;
+}
+
 .sticker-title {
   background: var(--yellow);
   border: var(--border);

@@ -26,11 +26,16 @@
           id="disguiseLogoBtn"
           type="button"
           class="sticker-title"
-          title="StudyCalc v1.0"
+          title="StudyCalc Scientific v1.0"
         >
           StudyCalc
         </button>
-        <span class="mini-badge badge-cyan">QUICK MATH</span>
+        <div class="calc-header-pills">
+          <button id="degRadBtn" type="button" class="mini-badge badge-lime deg-btn">
+            DEG
+          </button>
+          <span class="mini-badge badge-cyan">SCI-CALC</span>
+        </div>
       </header>
 
       <div class="calc-screen">
@@ -38,10 +43,30 @@
         <div id="calcDisplay" class="calc-value">0</div>
       </div>
 
+      <div class="calc-sci-grid" id="calcSciGrid">
+        <button type="button" class="calc-btn sci-btn" data-fn="sin(">sin</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="cos(">cos</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="tan(">tan</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="log(">log</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="ln(">ln</button>
+
+        <button type="button" class="calc-btn sci-btn" data-fn="sqrt(">√</button>
+        <button type="button" class="calc-btn sci-btn" data-val="^2">x²</button>
+        <button type="button" class="calc-btn sci-btn" data-val="^">xʸ</button>
+        <button type="button" class="calc-btn sci-btn" data-val="(">(</button>
+        <button type="button" class="calc-btn sci-btn" data-val=")">)</button>
+
+        <button type="button" class="calc-btn sci-btn" data-val="π">π</button>
+        <button type="button" class="calc-btn sci-btn" data-val="e">e</button>
+        <button type="button" class="calc-btn sci-btn" data-fn="abs(">|x|</button>
+        <button type="button" class="calc-btn sci-btn" data-val="1/(">1/x</button>
+        <button type="button" class="calc-btn sci-btn" data-val="%">%</button>
+      </div>
+
       <div class="calc-grid" id="calcGrid">
         <button type="button" class="calc-btn btn-pink" data-act="clear">AC</button>
         <button type="button" class="calc-btn btn-yellow" data-act="back">⌫</button>
-        <button type="button" class="calc-btn btn-yellow" data-val="%">%</button>
+        <button type="button" class="calc-btn btn-yellow" data-val="Ans">Ans</button>
         <button type="button" class="calc-btn btn-cyan" data-val="/">÷</button>
 
         <button type="button" class="calc-btn" data-val="7">7</button>
