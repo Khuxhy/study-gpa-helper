@@ -45,7 +45,7 @@ const EMOJIS_EXTRA = [
 const EMOJIS_V2 = [...EMOJIS_V1, ...EMOJIS_EXTRA];
 const V1_MAP = new Map(EMOJIS_V1.map((e, i) => [e, i]));
 const V2_MAP = new Map(EMOJIS_V2.map((e, i) => [e, i]));
-const VALID_MAGICS = new Set([0xc1, 0xc2, 0xd1, 0xd2]);
+const VALID_MAGICS = new Set([0xb0, 0xb1, 0xb2, 0xb3, 0xb4, 0xc1, 0xc2, 0xd1, 0xd2]);
 
 export function encodeEmoji(bytes) {
   const totalBits = 1 + bytes.length * 8;
@@ -72,7 +72,7 @@ export function encodeEmoji(bytes) {
 
 export function looksLikeEmoji(text) {
   const chars = [...text.trim()].filter((c) => !/\s/.test(c));
-  if (chars.length < 6) return false;
+  if (chars.length < 5) return false;
   return chars.every((c) => V2_MAP.has(c));
 }
 
@@ -86,7 +86,7 @@ function decodeV2(chars) {
   const dropLast = bits[0];
   const payloadBits = bits.slice(1);
   const byteCount = Math.floor(payloadBits.length / 8) - dropLast;
-  if (byteCount < 6) throw new Error("Message too short.");
+  if (byteCount < 5) throw new Error("Message too short.");
   const out = new Uint8Array(byteCount);
   for (let i = 0; i < byteCount; i++) {
     let val = 0;
@@ -103,7 +103,7 @@ export function decodeEmoji(text) {
   // Try v2 (9-bit) first
   try {
     const v2 = decodeV2(chars);
-    if (v2.length >= 6 && VALID_MAGICS.has(v2[0])) return v2;
+    if (v2.length >= 5 && VALID_MAGICS.has(v2[0])) return v2;
   } catch {
     // Fallback to v1
   }

@@ -142,7 +142,7 @@ const THEMES = {
   },
 };
 
-const VALID_MAGICS = new Set([0xc1, 0xc2, 0xd1, 0xd2]);
+const VALID_MAGICS = new Set([0xb0, 0xb1, 0xb2, 0xb3, 0xb4, 0xc1, 0xc2, 0xd1, 0xd2]);
 
 export function getCoverThemes() {
   return Object.entries(THEMES).map(([id, t]) => ({ id, label: t.label }));
@@ -224,7 +224,7 @@ function tryDecodeV2(sentences, theme) {
   const dropBytes = (bits[0] << 1) | bits[1];
   const payloadBits = bits.slice(2);
   const byteCount = Math.floor(payloadBits.length / 8) - dropBytes;
-  if (byteCount < 6) return null;
+  if (byteCount < 5) return null;
   const out = new Uint8Array(byteCount);
   for (let i = 0; i < byteCount; i++) {
     let val = 0;

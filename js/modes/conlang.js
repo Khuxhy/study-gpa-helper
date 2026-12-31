@@ -73,7 +73,7 @@ const REVERSE_V2 = Object.fromEntries(
 );
 
 const PUNCT_MARKS = ["!", ",", "?", "...", "!"];
-const VALID_MAGICS = new Set([0xc1, 0xc2, 0xd1, 0xd2]);
+const VALID_MAGICS = new Set([0xb0, 0xb1, 0xb2, 0xb3, 0xb4, 0xc1, 0xc2, 0xd1, 0xd2]);
 
 export function getConlangDialects() {
   return Object.entries(DIALECTS).map(([id, d]) => ({ id, label: d.label }));
@@ -119,7 +119,7 @@ function decodeV2Tokens(tokens, map) {
   const dropLast = bits[0];
   const payloadBits = bits.slice(1);
   const byteCount = Math.floor(payloadBits.length / 8) - dropLast;
-  if (byteCount < 6) return null;
+  if (byteCount < 5) return null;
   const out = new Uint8Array(byteCount);
   for (let i = 0; i < byteCount; i++) {
     let val = 0;
