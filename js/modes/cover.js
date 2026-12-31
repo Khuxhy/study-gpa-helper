@@ -142,6 +142,13 @@ const THEMES = {
   },
 };
 
+const CASUAL_CLOSERS = [
+  "thx", "lmk", "pls", "ok", "btw", "ty", "fyi", "tysm",
+  "alr", "kk", "cool", "bet", "np", "gotcha", "yay", "ugh",
+  "lol", "haha", "rip", "oof", "same", "true", "ikr", "fr",
+  "lowkey", "honestly", "wait", "anyway", "so yeah", "nvm", "brb", "ttyl",
+];
+
 const VALID_MAGICS = new Set([0xb0, 0xb1, 0xb2, 0xb3, 0xb4, 0xc1, 0xc2, 0xd1, 0xd2]);
 
 export function getCoverThemes() {
@@ -151,19 +158,19 @@ export function getCoverThemes() {
 export function encodeCover(bytes, themeId = "study") {
   const theme = THEMES[themeId] || THEMES.study;
   const totalBits = 2 + bytes.length * 8;
-  const sentenceCount = Math.ceil(totalBits / 20);
-  const extraBits = sentenceCount * 20 - totalBits;
-  const dropBytes = Math.floor(extraBits / 8); // 0, 1, or 2
+  const sentenceCount = Math.ceil(totalBits / 25);
+  const extraBits = sentenceCount * 25 - totalBits;
+  const dropBytes = Math.floor(extraBits / 8); // 0, 1, 2, or 3
 
   const bits = [(dropBytes >> 1) & 1, dropBytes & 1];
   for (let i = 0; i < bytes.length; i++) {
     for (let b = 7; b >= 0; b--) bits.push((bytes[i] >> b) & 1);
   }
-  while (bits.length < sentenceCount * 20) bits.push(0);
+  while (bits.length < sentenceCount * 25) bits.push(0);
 
   const sentences = [];
   for (let i = 0; i < sentenceCount; i++) {
-    const base = i * 20;
+    const base = i * 25;
     const read5 = (offset) => {
       let val = 0;
       for (let b = 0; b < 5; b++) val = (val << 1) | bits[base + offset + b];
@@ -174,20 +181,23 @@ export function encodeCover(bytes, themeId = "study") {
       theme.slots[1][read5(5)],
       theme.slots[2][read5(10)],
       theme.slots[3][read5(15)],
+      CASUAL_CLOSERS[read5(20)],
     ].join(" ");
     sentences.push(s + ".");
   }
   return sentences.join(" ");
 }
 
-function parseSentences(sentences, theme, maxOptions) {
+function parseSentences(sentences, theme, maxOptions, useCloser = false) {
   const parsed = [];
+  const slotCount = useCloser ? 5 : 4;
   for (const rawSentence of sentences) {
     let rest = rawSentence.trim();
     if (!rest) continue;
     const indices = [];
-    for (let slotIdx = 0; slotIdx < 4; slotIdx++) {
-      const options = theme.slots[slotIdx].slice(0, maxOptions);
+    for (let slotIdx = 0; slotIdx < slotCount; slotIdx++) {
+      const options =
+        slotIdx === 4 ? CASUAL_CLOSERS : theme.slots[slotIdx].slice(0, maxOptions);
       let matchedIdx = -1;
       let matchedLen = -1;
       for (let idx = 0; idx < options.length; idx++) {
@@ -212,8 +222,30 @@ function parseSentences(sentences, theme, maxOptions) {
   return parsed;
 }
 
+function tryDecodeV3(sentences, theme) {
+  const parsed = parseSentences(sentences, theme, 32, true);
+  if (!parsed || parsed.length === 0) return null;
+  const bits = [];
+  for (const indices of parsed) {
+    for (const idx of indices) {
+      for (let b = 4; b >= 0; b--) bits.push((idx >> b) & 1);
+    }
+  }
+  const dropBytes = (bits[0] << 1) | bits[1];
+  const payloadBits = bits.slice(2);
+  const byteCount = Math.floor(payloadBits.length / 8) - dropBytes;
+  if (byteCount < 5) return null;
+  const out = new Uint8Array(byteCount);
+  for (let i = 0; i < byteCount; i++) {
+    let val = 0;
+    for (let b = 0; b < 8; b++) val = (val << 1) | payloadBits[i * 8 + b];
+    out[i] = val;
+  }
+  return VALID_MAGICS.has(out[0]) ? out : null;
+}
+
 function tryDecodeV2(sentences, theme) {
-  const parsed = parseSentences(sentences, theme, 32);
+  const parsed = parseSentences(sentences, theme, 32, false);
   if (!parsed || parsed.length === 0) return null;
   const bits = [];
   for (const indices of parsed) {
@@ -235,7 +267,7 @@ function tryDecodeV2(sentences, theme) {
 }
 
 function tryDecodeV1(sentences, theme) {
-  const parsed = parseSentences(sentences, theme, 16);
+  const parsed = parseSentences(sentences, theme, 16, false);
   if (!parsed || parsed.length < 2) return null;
   const bytes = [];
   for (const nibbles of parsed) {
@@ -265,6 +297,10 @@ export function decodeCover(text) {
     .filter(Boolean);
   if (sentences.length < 2) {
     throw new Error("Not enough cover sentences to decode.");
+  }
+  for (const [themeId, theme] of Object.entries(THEMES)) {
+    const v3 = tryDecodeV3(sentences, theme);
+    if (v3) return { bytes: v3, themeId };
   }
   for (const [themeId, theme] of Object.entries(THEMES)) {
     const v2 = tryDecodeV2(sentences, theme);
