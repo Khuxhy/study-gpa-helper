@@ -1,12 +1,25 @@
 /**
  * Zero-memory client-side encryption engine using Web Crypto API (AES-CTR + HMAC-SHA256)
- * with optional native deflate-raw compression and dual-key decoy support.
+ * Compact v2 packet (5-byte overhead + 6-bit text packing / deflate-raw)
+ * with full backwards-compatibility for v1 packets and dual-key decoy support.
  */
 
 const APP_SALT = new TextEncoder().encode("studycalc-zapper-v1-salt");
 const PBKDF2_ITERS = 50000;
-const SINGLE_MAGIC = 0xd1;
-const DUAL_MAGIC = 0xd2;
+
+// v1 magics (8-byte overhead: 4B nonce + 4B tag)
+const SINGLE_V1 = 0xd1;
+const DUAL_V1 = 0xd2;
+
+// v2 compact magics (5-byte overhead: 2B nonce + 3B tag)
+const SINGLE_V2 = 0xc1;
+const DUAL_V2 = 0xc2;
+
+// 63-char compact texting alphabet (index 63 = 0b111111 reserved as stop/padding)
+const PACK6_CHARS =
+  "abcdefghijklmnopqrstuvwxyz0123456789 .,!?'-:\n/@()+$&*_\"#;=%~[]";
+
+const PACK6_MAP = new Map([...PACK6_CHARS].map((c, i) => [c, i]));
 
 function getSubtle() {
   if (!globalThis.crypto || !globalThis.crypto.subtle) {
@@ -17,25 +30,79 @@ function getSubtle() {
   return globalThis.crypto.subtle;
 }
 
+function pack6Bit(text) {
+  const indices = [];
+  for (const ch of text) {
+    const idx = PACK6_MAP.get(ch);
+    if (idx === undefined) return null;
+    indices.push(idx);
+  }
+  const totalBits = indices.length * 6;
+  const byteLen = Math.ceil(totalBits / 8);
+  const out = new Uint8Array(byteLen);
+  let bitPos = 0;
+
+  for (const idx of indices) {
+    for (let b = 5; b >= 0; b--) {
+      if ((idx >> b) & 1) {
+        out[bitPos >> 3] |= 1 << (7 - (bitPos & 7));
+      }
+      bitPos++;
+    }
+  }
+  // If 6 leftover bits remain, fill with 63 (0b111111) so decoder stops cleanly
+  const extraBits = byteLen * 8 - totalBits;
+  if (extraBits === 6) {
+    for (let b = 5; b >= 0; b--) {
+      out[bitPos >> 3] |= 1 << (7 - (bitPos & 7));
+      bitPos++;
+    }
+  }
+  return out;
+}
+
+function unpack6Bit(bytes) {
+  const maxChars = Math.floor((bytes.length * 8) / 6);
+  let out = "";
+  let bitPos = 0;
+  for (let i = 0; i < maxChars; i++) {
+    let val = 0;
+    for (let b = 0; b < 6; b++) {
+      const bit = (bytes[bitPos >> 3] >> (7 - (bitPos & 7))) & 1;
+      val = (val << 1) | bit;
+      bitPos++;
+    }
+    if (val === 63) break;
+    out += PACK6_CHARS[val];
+  }
+  return out;
+}
+
 async function compressText(text) {
   const raw = new TextEncoder().encode(text);
-  if (typeof CompressionStream === "undefined") {
-    return concatBytes([new Uint8Array([0x00]), raw]);
+  let best = concatBytes([new Uint8Array([0x00]), raw]);
+
+  const packed6 = pack6Bit(text);
+  if (packed6 && packed6.length + 1 < best.length) {
+    best = concatBytes([new Uint8Array([0x02]), packed6]);
   }
-  try {
-    const cs = new CompressionStream("deflate-raw");
-    const writer = cs.writable.getWriter();
-    writer.write(raw);
-    writer.close();
-    const buf = await new Response(cs.readable).arrayBuffer();
-    const compressed = new Uint8Array(buf);
-    if (compressed.length < raw.length) {
-      return concatBytes([new Uint8Array([0x01]), compressed]);
+
+  if (typeof CompressionStream !== "undefined") {
+    try {
+      const cs = new CompressionStream("deflate-raw");
+      const writer = cs.writable.getWriter();
+      writer.write(raw);
+      writer.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      const compressed = new Uint8Array(buf);
+      if (compressed.length + 1 < best.length) {
+        best = concatBytes([new Uint8Array([0x01]), compressed]);
+      }
+    } catch {
+      // Keep best candidate
     }
-  } catch {
-    // Fallback to uncompressed UTF-8
   }
-  return concatBytes([new Uint8Array([0x00]), raw]);
+  return best;
 }
 
 async function decompressText(payload) {
@@ -55,6 +122,9 @@ async function decompressText(payload) {
     writer.close();
     const buf = await new Response(ds.readable).arrayBuffer();
     return new TextDecoder("utf-8", { fatal: true }).decode(buf);
+  }
+  if (flag === 0x02) {
+    return unpack6Bit(body);
   }
   throw new Error("Unknown compression flag.");
 }
@@ -96,9 +166,9 @@ async function deriveKeys(passphrase) {
   return { encKey, macKey };
 }
 
-function buildCounterBlock(nonce4) {
+function buildCounterBlock(nonce) {
   const counter = new Uint8Array(16);
-  counter.set(nonce4, 0);
+  counter.set(nonce, 0);
   return counter;
 }
 
@@ -106,7 +176,7 @@ async function encryptPacket(plaintext, passphrase) {
   const subtle = getSubtle();
   const { encKey, macKey } = await deriveKeys(passphrase);
   const payload = await compressText(plaintext);
-  const nonce = globalThis.crypto.getRandomValues(new Uint8Array(4));
+  const nonce = globalThis.crypto.getRandomValues(new Uint8Array(2));
   const counter = buildCounterBlock(nonce);
 
   const ctBuf = await subtle.encrypt(
@@ -118,27 +188,26 @@ async function encryptPacket(plaintext, passphrase) {
 
   const macInput = concatBytes([nonce, ciphertext]);
   const fullMac = new Uint8Array(await subtle.sign("HMAC", macKey, macInput));
-  const tag = fullMac.slice(0, 4);
+  const tag = fullMac.slice(0, 3);
 
   return concatBytes([nonce, tag, ciphertext]);
 }
 
-async function decryptPacket(packet, passphrase) {
-  if (packet.length < 9) return null;
+async function decryptPacket(packet, passphrase, nonceLen = 2, tagLen = 3) {
+  if (packet.length < nonceLen + tagLen + 1) return null;
   const subtle = getSubtle();
   const { encKey, macKey } = await deriveKeys(passphrase);
-  const nonce = packet.slice(0, 4);
-  const tag = packet.slice(4, 8);
-  const ciphertext = packet.slice(8);
+  const nonce = packet.slice(0, nonceLen);
+  const tag = packet.slice(nonceLen, nonceLen + tagLen);
+  const ciphertext = packet.slice(nonceLen + tagLen);
 
   const macInput = concatBytes([nonce, ciphertext]);
   const expectedMac = new Uint8Array(
     await subtle.sign("HMAC", macKey, macInput)
-  ).slice(0, 4);
+  ).slice(0, tagLen);
 
-  // Constant-time comparison
   let diff = 0;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < tagLen; i++) {
     diff |= tag[i] ^ expectedMac[i];
   }
   if (diff !== 0) return null;
@@ -180,44 +249,53 @@ export async function encryptMessage(
       realPacket.length & 0xff,
     ]);
     return concatBytes([
-      new Uint8Array([DUAL_MAGIC]),
+      new Uint8Array([DUAL_V2]),
       lenBytes,
       realPacket,
       decoyPacket,
     ]);
   }
 
-  return concatBytes([new Uint8Array([SINGLE_MAGIC]), realPacket]);
+  return concatBytes([new Uint8Array([SINGLE_V2]), realPacket]);
 }
 
 export async function decryptMessage(envelope, passphrase) {
   if (!passphrase) throw new Error("Enter your shared secret key to decode!");
-  if (!envelope || envelope.length < 10) {
+  if (!envelope || envelope.length < 7) {
     throw new Error("That doesn't look like a valid encoded message.");
   }
 
   const magic = envelope[0];
-  if (magic === SINGLE_MAGIC) {
-    const result = await decryptPacket(envelope.slice(1), passphrase);
+  if (magic === SINGLE_V2 || magic === SINGLE_V1) {
+    const isV2 = magic === SINGLE_V2;
+    const result = await decryptPacket(
+      envelope.slice(1),
+      passphrase,
+      isV2 ? 2 : 4,
+      isV2 ? 3 : 4
+    );
     if (result === null) {
       throw new Error("Wrong secret key or message was cut off!");
     }
     return { text: result, isDecoy: false };
   }
 
-  if (magic === DUAL_MAGIC) {
-    if (envelope.length < 13) {
+  if (magic === DUAL_V2 || magic === DUAL_V1) {
+    if (envelope.length < 10) {
       throw new Error("Corrupted dual-key message.");
     }
+    const isV2 = magic === DUAL_V2;
+    const nonceLen = isV2 ? 2 : 4;
+    const tagLen = isV2 ? 3 : 4;
     const realLen = (envelope[1] << 8) | envelope[2];
     const realPacket = envelope.slice(3, 3 + realLen);
     const decoyPacket = envelope.slice(3 + realLen);
 
-    const realResult = await decryptPacket(realPacket, passphrase);
+    const realResult = await decryptPacket(realPacket, passphrase, nonceLen, tagLen);
     if (realResult !== null) {
       return { text: realResult, isDecoy: false };
     }
-    const decoyResult = await decryptPacket(decoyPacket, passphrase);
+    const decoyResult = await decryptPacket(decoyPacket, passphrase, nonceLen, tagLen);
     if (decoyResult !== null) {
       return { text: decoyResult, isDecoy: true };
     }
