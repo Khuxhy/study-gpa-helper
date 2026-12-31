@@ -33,7 +33,7 @@ export function looksLikeGhost(text) {
   for (const ch of text) {
     if (ZW_MAP.has(ch)) count++;
   }
-  return count >= 40 && count % 4 === 0;
+  return count >= 20 && count % 4 === 0;
 }
 
 export function decodeGhost(text) {
