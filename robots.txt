@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zappercomic.web.app/sitemap.xml
