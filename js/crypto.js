@@ -25,8 +25,9 @@ const PACK6_CHARS =
   "abcdefghijklmnopqrstuvwxyz0123456789 .,!?'-:\n/@()+$&*_\"#;=%~[]";
 const PACK6_MAP = new Map([...PACK6_CHARS].map((c, i) => [c, i]));
 
-// 62-char alphabet for 0x03 phrasebook mode (62 = phrase escape, 63 = stop/padding)
-const PACK6_PHRASE_CHARS = PACK6_CHARS.slice(0, 62);
+// 61-char alphabet for 0x03 phrasebook+case mode:
+// 0..60 = chars, 61 = capitalize next char, 62 = phrase escape, 63 = stop/padding
+const PACK6_PHRASE_CHARS = PACK6_CHARS.slice(0, 61);
 const PACK6_PHRASE_MAP = new Map([...PACK6_PHRASE_CHARS].map((c, i) => [c, i]));
 
 // 64 common texting phrases (>= 4 chars each) for lossless 12-bit shorthand
@@ -132,9 +133,15 @@ function packPhrase6Bit(text) {
       indices.push(62, matchedPhrase);
       i += matchedLen;
     } else {
-      const chIdx = PACK6_PHRASE_MAP.get(text[i]);
-      if (chIdx === undefined) return null;
-      indices.push(chIdx);
+      const ch = text[i];
+      const lower = ch.toLowerCase();
+      if (ch !== lower && PACK6_PHRASE_MAP.has(lower)) {
+        indices.push(61, PACK6_PHRASE_MAP.get(lower));
+      } else {
+        const chIdx = PACK6_PHRASE_MAP.get(ch);
+        if (chIdx === undefined) return null;
+        indices.push(chIdx);
+      }
       i += 1;
     }
   }
@@ -150,6 +157,12 @@ function unpackPhrase6Bit(bytes) {
       const phrase = PHRASES[tokens[i + 1]];
       if (phrase === undefined) throw new Error("Invalid phrase index.");
       out += phrase;
+      i += 1;
+    } else if (tokens[i] === 61) {
+      if (i + 1 >= tokens.length) throw new Error("Corrupted case stream.");
+      const ch = PACK6_PHRASE_CHARS[tokens[i + 1]];
+      if (ch === undefined) throw new Error("Invalid case char.");
+      out += ch.toUpperCase();
       i += 1;
     } else {
       out += PACK6_PHRASE_CHARS[tokens[i]];
